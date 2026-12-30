@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: gpytorch
-  version: "1.15.2"
+  version: "1.16"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 380625e93f851b85f772b25c5fb0a6c6d2e3eb2ef667f1e566ab4f95b8775361
+  sha256: 9095b78435b1bc8d995f4605a7ccd4ca3f2c98dc2e86e461fc688f45b36d0688
 
 build:
   number: 0
@@ -28,12 +28,12 @@ requirements:
     - wheel
   run:
     - python >=${{ python_min }}
-    - jaxtyping
+    - pytorch >=2.0
+    - numpy >=2.0
     - mpmath >=0.19,<=1.3
     - scikit-learn
     - scipy >=1.6.0
-    - linear_operator >=0.6.1
-    - pytorch >=2.0
+    - linear_operator >=0.6.2
 
 tests:
   - python:
@@ -54,7 +54,9 @@ tests:
         - gpytorch.priors
         - gpytorch.test
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   license: MIT
